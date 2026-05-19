@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELrhmany - كورس C++</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F0D878;
+            --gold-dark: #B8960C;
+            --black: #0A0A0A;
+            --black-light: #141414;
+            --black-card: #1A1A1A;
+            --white: #FFFFFF;
+            --gray: #A0A0A0;
+            --gray-dark: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 20px 110px 20px;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--black);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        /* Background */
+        .animated-bg {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 30% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            animation: bgMove 25s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes bgMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-2%, 2%); }
+        }
+
+        .grid-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(212, 175, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { opacity: 0; transform: translateY(100vh) scale(0); }
+            5% { opacity: 0.5; }
+            95% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-20vh) scale(1); }
+        }
+
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            animation: orbFloat 12s ease-in-out infinite;
+        }
+
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(15px, -15px); }
+        }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 100%;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ===== LOGO ===== */
+        .logo-wrapper {
+            margin-bottom: 30px;
+            animation: logoPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .logo-main {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--black);
+            box-shadow: 
+                0 0 30px rgba(212, 175, 55, 0.3),
+                0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 5px;
+        }
+
+        .logo-text-ar {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-text-en {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--gray);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .logo-line {
+            width: 50px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 6px auto;
+        }
+
+        /* ===== HEADINGS ===== */
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            line-height: 1.3;
+            color: var(--white);
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+        }
+
+        h1 .highlight {
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+        }
+
+        h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--gray);
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--gray-dark);
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+
+        /* ===== CODE BLOCK ===== */
+        .code-block {
+            background: var(--black-card);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 14px;
+            padding: 16px 14px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            margin: 15px auto;
+            direction: ltr;
+            text-align: left;
+            max-width: 95%;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.08);
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+            background-size: 200% 100%;
+            animation: borderFlow 4s linear infinite;
+        }
+
+        @keyframes borderFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .code-keyword { color: #c792ea; }
+        .code-function { color: #82aaff; }
+        .code-string { color: #c3e88d; }
+        .code-comment { color: #676e95; }
+
+        /* ===== CARDS ===== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+            width: 100%;
+            padding: 0 5px;
+        }
+
+        .cards-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card {
+            background: var(--black-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 15px 8px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover, .card:active {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.1);
+        }
+
+        .card-icon {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .card h4 {
+            font-size: 0.8rem;
+            color: var(--white);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 0.7rem;
+            color: var(--gray-dark);
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 100%;
+            margin: 20px auto 0;
+            position: relative;
+            padding: 0 8px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            z-index: 0;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+        }
+
+        .timeline-item {
+            background: var(--black);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.75rem;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        .timeline-label {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.5rem;
+            color: var(--gray-dark);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        /* ===== BADGES ===== */
+        .badges-container {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px;
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* ===== FEATURE LIST ===== */
+        .feature-list {
+            list-style: none;
+            text-align: right;
+            margin-top: 12px;
+            padding: 0 8px;
+        }
+
+        .feature-list li {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin: 10px 0;
+            padding-right: 25px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .feature-list li::before {
+            content: '▸';
+            position: absolute;
+            right: 0;
+            color: var(--gold);
+            font-size: 1.1rem;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== YOUTUBE BUTTON ===== */
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(255, 0, 0, 0.25);
+        }
+
+        .youtube-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 35px rgba(255, 0, 0, 0.4);
+        }
+
+        .youtube-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        /* ===== NAVIGATION - أنيق ===== */
+        .nav-controls {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            background: rgba(20, 20, 20, 0.95);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(20px);
+            box-shadow: 
+                0 5px 30px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(212, 175, 55, 0.05);
+        }
+
+        .nav-btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-counter {
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            min-width: 50px;
+            justify-content: center;
+        }
+
+        /* ===== PROGRESS BAR ===== */
+        .progress-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.03);
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .animate-in { animation: fadeInUp 0.7s ease forwards; }
+        .animate-scale { animation: fadeInScale 0.7s ease forwards; }
+
+        .delay-1 { animation-delay: 0.15s; opacity: 0; }
+        .delay-2 { animation-delay: 0.3s; opacity: 0; }
+        .delay-3 { animation-delay: 0.45s; opacity: 0; }
+        .delay-4 { animation-delay: 0.6s; opacity: 0; }
+        .delay-5 { animation-delay: 0.75s; opacity: 0; }
+
+        /* ===== HASHTAGS ===== */
+        .hashtags {
+            margin-top: 12px;
+            font-size: 0.65rem;
+            color: var(--gray-dark);
+            letter-spacing: 1px;
+        }
+
+        /* ===== CHANNEL INFO ===== */
+        .channel-info {
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: rgba(255, 0, 0, 0.06);
+            border: 1px solid rgba(255, 0, 0, 0.15);
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .channel-info .icon {
+            font-size: 1.2rem;
+        }
+
+        .channel-info .text {
+            text-align: left;
+            direction: ltr;
+        }
+
+        .channel-info .name {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .channel-info .handle {
+            color: #ff6b6b;
+            font-size: 0.7rem;
+        }
+
+        /* ===== SPACERS ===== */
+        .spacer-sm { height: 12px; }
+        .spacer-md { height: 20px; }
+        .spacer-lg { height: 30px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (min-width: 768px) {
+            .slide { padding: 40px 40px 110px 40px; }
+            h1 { font-size: 3rem; margin-bottom: 22px; }
+            h2 { font-size: 2.2rem; margin-bottom: 25px; }
+            .cards-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+            .card { padding: 20px 12px; }
+            .card-icon { font-size: 2rem; margin-bottom: 8px; }
+            .card h4 { font-size: 0.95rem; }
+            .card p { font-size: 0.8rem; }
+            .timeline-item { width: 45px; height: 45px; font-size: 0.85rem; }
+            .timeline-label { font-size: 0.65rem; top: 55px; }
+            .feature-list li { font-size: 1.05rem; margin: 12px 0; }
+            .logo-icon { width: 80px; height: 80px; font-size: 2.2rem; }
+            .logo-text-ar { font-size: 1.6rem; }
+            .nav-controls { padding: 12px 30px; gap: 20px; }
+            .nav-btn { padding: 10px 16px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="animated-bg"></div>
+        <div class="grid-lines"></div>
+        <div class="particles-container" id="particles"></div>
+
+        <div class="glow-orb" style="width: 300px; height: 300px; background: rgba(212, 175, 55, 0.1); top: 5%; left: 5%;"></div>
+        <div class="glow-orb" style="width: 250px; height: 250px; background: rgba(212, 175, 55, 0.08); bottom: 15%; right: 10%; animation-delay: -5s;"></div>
+
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content">
+                <div class="logo-wrapper animate-in">
+                    <div class="logo-main">
+                        <div class="logo-icon">R</div>
+                        <div class="logo-text-ar">الرحماني</div>
+                        <div class="logo-line"></div>
+                        <div class="logo-text-en">ELrhmany</div>
+                    </div>
+                </div>
+
+                <div class="spacer-sm"></div>
+
+                <h1 class="animate-in delay-1">
+                    كورس <span class="highlight">C++</span><br>من الصفر
+                </h1>
+
+                <p class="subtitle animate-in delay-2">تعلم البرمجة بلغة C++ بأسلوب احترافي ومنظم</p>
+
+                <div class="badges-container animate-in delay-3">
+                    <span class="badge">🎓 للمبتدئين</span>
+                    <span class="badge">💻 عملي 100%</span>
+                    <span class="badge">🚀 احترافي</span>
+                </div>
+
+                <div class="spacer-md"></div>
+
+                <a href="https://youtube.com/@elrhmanytech" target="_blank" class="youtube-btn animate-in delay-4">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    اشترك في القناة
+                </a>
+
+                <div class="spacer-sm"></div>
+
+                <div class="channel-info animate-in delay-5">
+                    <span class="icon">📺</span>
+                    <div class="text">
+                        <div class="name">Elrhmany Tech</div>
+                        <div class="handle">@elrhmanytech</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Why C++ -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">ليه <span class="highlight">C++</span>؟</h2>
+
+                <div class="spacer-sm"></div>
+
+                <div class="cards-grid animate-in delay-1">
+                    <div class="card">
+                        <span class="card-icon">⚡</span>
+                        <h4>سرعة فائقة</h4>
+                        <p>أسرع لغة compiled</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🎮</span>
+                        <h4>ألعاب وجرافيكس</h4>
+                        <p>معظم الألعاب الكبيرة</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🔧</span>
+                        <h4>تحكم كامل</h4>
+                        <p>إدارة الذاكرة يدويًا</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🏢</span>
+                        <h4>سوق العمل</h4>
+                        <p>مطلوبة في الشركات</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🧠</span>
+                        <h4>أساس قوي</h4>
+                        <p>تفهم البرمجة بعمق</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🤖</span>
+                        <h4>ميكاترونكس</h4>
+                        <p>للأنظمة المدمجة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Course Content -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">محتوى الكورس</h2>
+
+                <div class="spacer-sm"></div>
+
+                <div class="timeline animate-in delay-1">
+                    <div class="timeline-item">
+                        1
+                        <span class="timeline-label">المتغيرات</span>
+                    </div>
+                    <div class="timeline-item">
+                        2
+                        <span class="timeline-label">الجمل الشرطية</span>
+                    </div>
+                    <div class="timeline-item">
+                        3
+                        <span class="timeline-label">الحلقات</span>
+                    </div>
+                    <div class="timeline-item">
+                        4
+                        <span class="timeline-label">الدوال</span>
+                    </div>
+                    <div class="timeline-item">
+                        5
+                        <span class="timeline-label">المصفوفات</span>
+                    </div>
+                    <div class="timeline-item">
+                        6
+                        <span class="timeline-label">OOP</span>
+                    </div>
+                </div>
+
+                <div class="spacer-lg"></div>
+
+                <p class="animate-in delay-2" style="color: var(--gold); font-weight: 700; font-size: 0.95rem;">
+                    + المؤشرات | الملفات | الـ STL | مشاريع عملية
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 4: First Code -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">أول برنامج في <span class="highlight">C++</span></h2>
+
+                <div class="spacer-sm"></div>
+
+                <div class="code-block animate-in delay-1">
+<span class="code-keyword">#include</span> &lt;iostream&gt;<br>
+<span class="code-keyword">using namespace</span> std;<br><br>
+<span class="code-keyword">int</span> <span class="code-function">main</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;cout &lt;&lt; <span class="code-string">"Hello, World!"</span> &lt;&lt; endl;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> 0;<br>
+}
+                </div>
+
+                <div class="spacer-sm"></div>
+
+                <p class="animate-in delay-2">كل كورسنا هيبدأ بكتابة كود حقيقي من أول درس!</p>
+                <span class="badge animate-in delay-3">🎯 Output: Hello, World!</span>
+            </div>
+        </div>
+
+        <!-- Slide 5: Who is this for -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">الكورس ده لمين؟</h2>
+
+                <div class="spacer-sm"></div>
+
+                <ul class="feature-list animate-in delay-1">
+                    <li>طلاب كليات التكنولوجيا والهندسة</li>
+                    <li>اللي عايز يبدأ في البرمجة من الصفر</li>
+                    <li>المهتمين بمجال الميكاترونكس والأنظمة المدمجة</li>
+                    <li>اللي عايز يفهم البرمجة بعمق مش بس سطحي</li>
+                    <li>مطورين عايزين يتعلموا لغة قوية وأساسية</li>
+                </ul>
+
+                <div class="spacer-md"></div>
+
+                <p class="animate-in delay-2" style="color: var(--gold); font-weight: 800; font-size: 0.95rem;">
+                    🎓 مفيش متطلبات سابقة — هنبدأ من الصفر!
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 6: Methodology -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">أسلوب الشرح</h2>
+
+                <div class="spacer-sm"></div>
+
+                <div class="cards-grid animate-in delay-1">
+                    <div class="card">
+                        <span class="card-icon">📝</span>
+                        <h4>شرح نظري</h4>
+                        <p>مفاهيم واضحة</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">💻</span>
+                        <h4>كتابة كود</h4>
+                        <p>مع كل درس عملي</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🔍</span>
+                        <h4>تحليل الأخطاء</h4>
+                        <p>نتعلم من المشاكل</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🎯</span>
+                        <h4>تمارين</h4>
+                        <p>تطبيق فوري</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🏗️</span>
+                        <h4>مشاريع</h4>
+                        <p>بنهاية كل مرحلة</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">❓</span>
+                        <h4>Q&A</h4>
+                        <p>نجاوب أسئلتك</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Tools -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="animate-in">الأدوات اللي هنستخدمها</h2>
+
+                <div class="spacer-sm"></div>
+
+                <div class="cards-grid cards-grid-3 animate-in delay-1">
+                    <div class="card">
+                        <span class="card-icon">🖥️</span>
+                        <h4>VS Code</h4>
+                        <p>محرر الأكواد المجاني</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">⚙️</span>
+                        <h4>MinGW</h4>
+                        <p>Compiler للـ C++</p>
+                    </div>
+                    <div class="card">
+                        <span class="card-icon">🌐</span>
+                        <h4>Online GDB</h4>
+                        <p>للتجربة السريعة</p>
+                    </div>
+                </div>
+
+                <div class="spacer-md"></div>
+
+                <p class="animate-in delay-2" style="font-size: 0.95rem;">
+                    كل الأدوات <span style="color: var(--gold); font-weight: 900;">مجانية 100%</span>
+                </p>
+            </div>
+        </div>
+
+        <!-- Slide 8: CTA -->
+        <div class="slide">
+            <div class="slide-content">
+                <div class="logo-wrapper animate-in">
+                    <div class="logo-main">
+                        <div class="logo-icon">R</div>
+                        <div class="logo-text-ar">الرحماني</div>
+                        <div class="logo-line"></div>
+                        <div class="logo-text-en">ELrhmany</div>
+                    </div>
+                </div>
+
+                <div class="spacer-sm"></div>
+
+                <h1 class="animate-in delay-1" style="font-size: 2rem;">
+                    يلا نبدأ <span class="highlight">الرحلة!</span>
+                </h1>
+
+                <p class="subtitle animate-in delay-2">
+                    اشترك في القناة وفعل الجرس<br>عشان توصلك الحلقات أول بأول
+                </p>
+
+                <div class="spacer-sm"></div>
+
+                <a href="https://youtube.com/@elrhmanytech" target="_blank" class="youtube-btn animate-in delay-3">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    اشترك الآن
+                </a>
+
+                <div class="spacer-sm"></div>
+
+                <div class="badges-container animate-in delay-4">
+                    <span class="badge">📺 YouTube</span>
+                    <span class="badge">💬 تعليقات مفتوحة</span>
+                    <span class="badge">📚 ملفات مجانية</span>
+                </div>
+
+                <div class="spacer-sm"></div>
+
+                <div class="channel-info animate-in delay-5">
+                    <span class="icon">📺</span>
+                    <div class="text">
+                        <div class="name">Elrhmany Tech</div>
+                        <div class="handle">@elrhmanytech</div>
+                    </div>
+                </div>
+
+                <div class="hashtags animate-in delay-5">
+                    #C++ #Programming #ELrhmany #LearnToCode
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation - أنيق -->
+        <div class="nav-controls">
+            <button class="nav-btn" id="prevBtn" onclick="prevSlide()">◀</button>
+            <span class="slide-counter"><span id="current">1</span> / <span id="total">8</span></span>
+            <button class="nav-btn" id="nextBtn" onclick="nextSlide()">▶</button>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        document.getElementById('total').textContent = totalSlides;
+
+        function updateNavButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === totalSlides - 1;
+            prevBtn.style.opacity = currentSlide === 0 ? '0.3' : '1';
+            nextBtn.style.opacity = currentSlide === totalSlides - 1 ? '0.3' : '1';
+        }
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev');
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index < currentSlide) {
+                    slide.classList.add('prev');
+                }
+            });
+
+            document.getElementById('current').textContent = currentSlide + 1;
+            document.getElementById('progress').style.width = 
+                ((currentSlide + 1) / totalSlides * 100) + '%';
+
+            updateNavButtons();
+
+            const animatedElements = slides[currentSlide].querySelectorAll('.animate-in, .animate-scale');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight;
+                el.style.animation = null;
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                if (diff > 0) nextSlide();
+                else prevSlide();
+            }
+        });
+
+        const particlesContainer = document.getElementById('particles');
+        const colors = ['#D4AF37', '#F0D878', '#B8960C', '#FFFFFF'];
+
+        for (let i = 0; i < 35; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const size = Math.random() * 3 + 2;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (12 + Math.random() * 10) + 's';
+            particle.style.boxShadow = `0 0 ${size * 2}px ${particle.style.background}`;
+            particlesContainer.appendChild(particle);
+        }
+
+        updateNavButtons();
+    </script>
+</body>
+</html>
